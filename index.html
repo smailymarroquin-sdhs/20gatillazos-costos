@@ -3,174 +3,150 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>20 Gatillazos | Control de costos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Gatillazos | Costos y producción</title>
 <style>
-:root{--navy:#001E63;--yellow:#F8FF00;--white:#fff;--bg:#f2f4f8;--ink:#17233c;--muted:#69758a;--line:#e1e6ef;--green:#16834b;--red:#b42318}
+:root{--blue:#001E63;--yellow:#F8FF00;--white:#fff;--bg:#f2f4f8;--text:#172033;--muted:#687386;--border:#dce1ea}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:var(--navy);color:white;padding:24px 5%;border-bottom:5px solid var(--yellow)}
-.brand{font-size:27px;font-weight:900;letter-spacing:1px}.brand span{color:var(--yellow)}
-header p{margin:7px 0 0;color:#dce5ff;font-size:13px}
-main{max-width:1250px;margin:24px auto;padding:0 16px}
-.hero{background:var(--navy);color:white;border-radius:15px;padding:23px;margin-bottom:18px}
-.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:#dce5ff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-nav button{border:0;border-radius:9px;padding:12px 15px;background:white;color:var(--navy);font-weight:bold;cursor:pointer}
-nav button.active{background:var(--yellow)}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--blue);color:white;padding:22px 18px;border-bottom:5px solid var(--yellow)}
+header h1{margin:0;font-size:25px;font-weight:900}
+header p{margin:6px 0 0;color:#e8edff}
+nav{display:flex;gap:7px;overflow-x:auto;background:white;padding:10px;border-bottom:1px solid var(--border)}
+nav button{border:0;background:#edf0f6;padding:11px 14px;border-radius:8px;font-weight:bold;white-space:nowrap;cursor:pointer}
+nav button.active{background:var(--blue);color:var(--yellow)}
+main{max-width:1200px;margin:auto;padding:18px}
 .panel{display:none}.panel.active{display:block}
-.card{background:white;border-radius:14px;padding:19px;margin-bottom:17px;box-shadow:0 3px 14px #001e6310}
-h2{font-size:20px;color:var(--navy);margin:0 0 14px}
-h3{font-size:16px;color:var(--navy);margin:18px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
-.metric{background:#f4f6fa;padding:14px;border-radius:11px}
-.metric small{display:block;color:var(--muted);margin-bottom:7px}
-.metric strong{font-size:22px;color:var(--navy)}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:13px 0}
-.field{display:flex;flex-direction:column;gap:5px}
-label{font-size:12px;font-weight:bold;color:var(--muted)}
-input,select{font:inherit;border:1px solid #cbd3e1;border-radius:8px;padding:9px;min-width:0;width:100%;background:white;color:var(--ink)}
-input[type=number]{font-variant-numeric:tabular-nums}
-button{font:inherit}
-.btn{background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}
-.btn.yellow{background:var(--yellow);color:var(--navy)}
-.btn.light{background:#edf1f8;color:var(--navy)}
-.btn.danger{background:#fff0ef;color:var(--red)}
-.btn.small{padding:7px 10px;font-size:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{background:#f4f6fa;color:var(--navy)}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 2px 8px #001e630c}
+h2{margin:0 0 14px;color:var(--blue);font-size:21px}
+h3{margin:12px 0;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:7px;font-size:15px;background:white;color:var(--text)}
+button{cursor:pointer}
+.btn{border:0;border-radius:7px;padding:10px 13px;font-weight:bold;background:var(--blue);color:white;margin:3px 3px 3px 0}
+.btn.yellow{background:var(--yellow);color:var(--blue)}
+.btn.gray{background:#e8ebf1;color:var(--text)}
+.btn.red{background:#b42318;color:white}
+.btn.small{padding:7px 9px;font-size:12px}
 .table-wrap{overflow-x:auto}
-.recipe-table{min-width:720px}
-.recipe-table input{min-width:80px}
-.recipe-table select{min-width:85px}
-.money{font-weight:bold;white-space:nowrap}
-.result{background:var(--navy);color:white;padding:18px;border-radius:12px;margin-top:15px}
-.result strong{color:var(--yellow);font-size:25px}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.pill{display:inline-block;background:#edf1f8;color:var(--navy);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}
-.tabs button{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;color:var(--navy);cursor:pointer;font-weight:bold}
-.tabs button.active{background:var(--navy);color:white}
-.recipe-section{display:none}.recipe-section.active{display:block}
-.status{font-size:12px;color:var(--green);font-weight:bold}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:600px){
- header{padding:20px}.brand{font-size:22px}.hero h1{font-size:21px}
- .card{padding:14px}nav button{flex:1 1 40%;font-size:12px}
-}
-@media print{nav,.no-print,footer{display:none!important}.panel{display:block!important}.card{box-shadow:none;border:1px solid #ddd}}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:9px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+th{background:#f2f4f8;color:var(--blue)}
+td input,td select{min-width:75px;padding:7px}
+.metric{background:var(--blue);color:white;border-radius:10px;padding:15px}
+.metric small{display:block;color:#d9e2ff}
+.metric strong{font-size:23px;display:block;margin-top:6px}
+.muted{color:var(--muted);font-size:13px}
+.total{font-weight:bold;color:var(--blue)}
+.notice{padding:12px;border-radius:8px;background:#fffbd0;border:1px solid #e8e08a;margin:12px 0;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:600px){main{padding:10px}.card{padding:12px}header h1{font-size:21px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">20 <span>GATILLAZOS</span></div>
-  <p>Sabor que pega fuerte · Control de recetas, costos y producción</p>
+  <h1>20 GATILLAZOS</h1>
+  <p>Sabor que pega fuerte · Control de costos y producción</p>
 </header>
 
-<main>
-<section class="hero">
-  <h1>Control inteligente del negocio</h1>
-  <p>Administra tus ingredientes, ajusta tus recetas y conoce el costo real de cada preparación.</p>
-</section>
-
-<nav class="no-print">
-  <button class="active" data-tab="inicio">Resumen</button>
+<nav id="tabs">
+  <button class="active" data-tab="resumen">Resumen</button>
   <button data-tab="ingredientes">Ingredientes</button>
-  <button data-tab="recetas">Fichas técnicas</button>
+  <button data-tab="fichas">Fichas técnicas</button>
   <button data-tab="operacion">Operación</button>
   <button data-tab="produccion">Producción</button>
 </nav>
 
-<section id="inicio" class="panel active">
+<main>
+<section id="resumen" class="panel active">
   <div class="card">
     <h2>Resumen del negocio</h2>
-    <div class="grid">
-      <div class="metric"><small>Gasto operativo mensual</small><strong id="dashMensual">Q0.00</strong></div>
-      <div class="metric"><small>Gasto por día abierto</small><strong id="dashDiario">Q0.00</strong></div>
-      <div class="metric"><small>Días de operación</small><strong id="dashDias">8</strong></div>
-    </div>
+    <div class="grid" id="metrics"></div>
   </div>
   <div class="card">
-    <h2>Costos actuales por receta</h2>
-    <div class="table-wrap" id="resumenRecetas"></div>
-    <p class="note">Los costos se calculan con las cantidades y precios actuales de tus fichas técnicas.</p>
-  </div>
-  <div class="card">
-    <h2>Estado de los datos</h2>
-    <p class="status" id="saveStatus">Cambios guardados en este navegador.</p>
-    <p class="note">Los cambios se conservan en este navegador y dispositivo. Para compartirlos con otros dispositivos necesitaremos posteriormente una base de datos y una API.</p>
-    <div class="actions no-print">
-      <button class="btn light" onclick="exportData()">Exportar respaldo JSON</button>
-      <button class="btn light" onclick="document.getElementById('importFile').click()">Importar respaldo</button>
-      <input id="importFile" type="file" accept=".json,application/json" hidden>
-    </div>
+    <h2>Cómo utilizar el sistema</h2>
+    <p>1. Actualiza los precios en Ingredientes.</p>
+    <p>2. Revisa las cantidades de cada receta en Fichas técnicas.</p>
+    <p>3. Registra tus gastos en Operación.</p>
+    <p>4. Calcula costos y utilidad en Producción.</p>
+    <div class="notice">Los datos se guardan automáticamente en este navegador. Utiliza el respaldo JSON para conservarlos o trasladarlos a otro dispositivo.</div>
   </div>
 </section>
 
 <section id="ingredientes" class="panel">
   <div class="card">
-    <h2>Catálogo maestro de ingredientes</h2>
-    <p class="note">Edita el precio de compra. Todos los platillos que utilicen ese ingrediente actualizarán su costo automáticamente.</p>
-    <div class="table-wrap" id="catalogTable"></div>
+    <h2>Catálogo de ingredientes</h2>
+    <p class="muted">Modifica los precios y las presentaciones de compra. Los costos de las fichas técnicas se actualizarán automáticamente.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ingrediente</th><th>Precio Q</th><th>Contenido compra</th><th>Unidad base</th><th>Costo por unidad base</th><th></th></tr></thead>
+        <tbody id="ingredientRows"></tbody>
+      </table>
+    </div>
   </div>
   <div class="card">
-    <h2>Agregar ingrediente al catálogo</h2>
-    <div class="form-grid">
-      <div class="field"><label>Nombre</label><input id="newIngName" placeholder="Ej. Aguacate"></div>
-      <div class="field"><label>Precio de compra (Q)</label><input id="newIngPrice" type="number" min="0" step=".01" placeholder="0.00"></div>
-      <div class="field"><label>Cantidad comprada</label><input id="newIngQty" type="number" min=".001" step=".001" value="1"></div>
-      <div class="field"><label>Unidad de compra</label>
-        <select id="newIngUnit">
-          <option value="g">Gramos</option><option value="kg">Kilogramos</option>
-          <option value="oz">Onzas</option><option value="lb">Libras</option>
-          <option value="ml">Mililitros</option><option value="l">Litros</option>
-          <option value="unit">Unidades</option>
-        </select>
-      </div>
+    <h3>Agregar ingrediente</h3>
+    <div class="grid">
+      <div><label>Nombre</label><input id="newIngName" placeholder="Ej. Aguacate"></div>
+      <div><label>Precio de compra (Q)</label><input id="newIngPrice" type="number" min="0" step="0.01"></div>
+      <div><label>Contenido de compra</label><input id="newIngQty" type="number" min="0.001" step="any" placeholder="Ej. 1"></div>
+      <div><label>Unidad base</label><select id="newIngBase"><option value="g">Gramos (g)</option><option value="ml">Mililitros (ml)</option><option value="unit">Unidad</option></select></div>
+      <div><label>Presentación</label><input id="newIngLabel" placeholder="Ej. Q15 / libra"></div>
     </div>
-    <button class="btn yellow" onclick="addIngredient()">Agregar ingrediente</button>
-    <p class="note">El catálogo convierte automáticamente el precio de compra a costo por gramo, mililitro o unidad.</p>
-  </div>
-  <div class="card">
-    <h2>Empaques</h2>
-    <div class="form-grid">
-      <div class="field"><label>Empaque individual (Q)</label><input id="packIndividual" type="number" min="0" step=".01"></div>
-      <div class="field"><label>Empaque para compartir (Q)</label><input id="packShare" type="number" min="0" step=".01"></div>
-    </div>
+    <div class="actions"><button class="btn yellow" onclick="addIngredient()">Agregar ingrediente</button></div>
   </div>
 </section>
 
-<section id="recetas" class="panel">
+<section id="fichas" class="panel">
   <div class="card">
-    <h2>Fichas técnicas por platillo</h2>
-    <p class="note">Cada presentación tiene sus propias cantidades. Cambiar la receta individual no modifica la receta para compartir.</p>
-    <div class="tabs" id="recipeTabs"></div>
-    <div id="recipeContent"></div>
+    <h2>Fichas técnicas</h2>
+    <div class="grid">
+      <div><label>Seleccionar receta</label><select id="recipeSelect" onchange="renderRecipe()"></select></div>
+      <div><label>Porción</label><select id="portionSelect" onchange="renderRecipe()"><option value="individual">Individual</option><option value="share">Para compartir</option></select></div>
+    </div>
+    <div id="recipeInfo"></div>
+  </div>
+  <div class="card">
+    <h3>Ingredientes de la receta</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Unidad</th><th>Costo Q</th><th></th></tr></thead>
+        <tbody id="recipeRows"></tbody>
+        <tfoot><tr><th colspan="3">Costo total de ingredientes</th><th id="recipeTotal">Q0.00</th><th></th></tr></tfoot>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="btn yellow" onclick="addRecipeLine()">+ Agregar ingrediente</button>
+      <button class="btn gray" onclick="renderRecipe()">Actualizar ficha</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Precio de venta y rentabilidad</h3>
+    <div class="grid">
+      <div><label>Precio de venta (Q)</label><input id="salePrice" type="number" min="0" step="0.01" oninput="saveSalePrice()"></div>
+      <div class="metric"><small>Costo de la receta</small><strong id="recipeCostMetric">Q0.00</strong></div>
+      <div class="metric"><small>Utilidad bruta estimada</small><strong id="recipeProfitMetric">Q0.00</strong></div>
+      <div class="metric"><small>Margen bruto</small><strong id="recipeMarginMetric">0%</strong></div>
+    </div>
   </div>
 </section>
 
 <section id="operacion" class="panel">
   <div class="card">
     <h2>Gastos operativos</h2>
-    <p class="note">Configuración inicial: 8 días abiertos al mes. Alquiler completo y gas/electricidad prorrateados según los días de operación sobre 30.</p>
-    <div class="form-grid">
-      <div class="field"><label>Alquiler mensual (Q)</label><input id="rent" type="number" min="0"></div>
-      <div class="field"><label>Gas mensual (Q)</label><input id="gas" type="number" min="0"></div>
-      <div class="field"><label>Electricidad mensual (Q)</label><input id="electricity" type="number" min="0"></div>
-      <div class="field"><label>Mano de obra por día (Q)</label><input id="labor" type="number" min="0"></div>
-      <div class="field"><label>Días abiertos al mes</label><input id="days" type="number" min="1" max="30"></div>
-    </div>
+    <p class="muted">Ajusta los gastos mensuales y los días que trabajas. El sistema calcula el gasto operativo por día de trabajo.</p>
     <div class="grid">
-      <div class="metric"><small>Alquiler</small><strong id="opRent">Q0.00</strong></div>
-      <div class="metric"><small>Gas prorrateado</small><strong id="opGas">Q0.00</strong></div>
-      <div class="metric"><small>Electricidad prorrateada</small><strong id="opElectricity">Q0.00</strong></div>
-      <div class="metric"><small>Mano de obra</small><strong id="opLabor">Q0.00</strong></div>
+      <div><label>Días abiertos al mes</label><input id="openDays" type="number" min="1" oninput="saveExpenses()"></div>
+      <div><label>Alquiler mensual (Q)</label><input id="rent" type="number" min="0" step="0.01" oninput="saveExpenses()"></div>
+      <div><label>Gas mensual (Q)</label><input id="gas" type="number" min="0" step="0.01" oninput="saveExpenses()"></div>
+      <div><label>Electricidad mensual (Q)</label><input id="electricity" type="number" min="0" step="0.01" oninput="saveExpenses()"></div>
+      <div><label>Mano de obra por día (Q)</label><input id="labor" type="number" min="0" step="0.01" oninput="saveExpenses()"></div>
     </div>
-    <div class="result">
-      <div>Total operativo mensual</div><strong id="opTotal">Q0.00</strong>
-      <p>Gasto operativo por día abierto: <strong id="opPerDay">Q0.00</strong></p>
+    <div class="grid" style="margin-top:15px">
+      <div class="metric"><small>Gasto mensual estimado</small><strong id="monthlyExpense">Q0.00</strong></div>
+      <div class="metric"><small>Gasto operativo por día abierto</small><strong id="dailyExpense">Q0.00</strong></div>
     </div>
   </div>
 </section>
@@ -178,27 +154,33 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <section id="produccion" class="panel">
   <div class="card">
     <h2>Calculadora de producción</h2>
-    <div class="form-grid">
-      <div class="field"><label>Platillo</label><select id="prodRecipe"></select></div>
-      <div class="field"><label>Presentación</label><select id="prodPortion"><option value="individual">Individual</option><option value="compartir">Para compartir</option></select></div>
-      <div class="field"><label>Cantidad a producir</label><input id="prodQty" type="number" min="1" value="1"></div>
-      <div class="field"><label>Precio de venta unitario (Q)</label><input id="prodPrice" type="number" min="0" step=".01" placeholder="Ingresar precio"></div>
+    <div class="grid">
+      <div><label>Producto</label><select id="productionRecipe" onchange="calculateProduction()"></select></div>
+      <div><label>Porción</label><select id="productionPortion" onchange="calculateProduction()"><option value="individual">Individual</option><option value="share">Para compartir</option></select></div>
+      <div><label>Unidades a producir</label><input id="productionQty" type="number" min="1" value="1" oninput="calculateProduction()"></div>
+      <div><label>Precio de venta unitario (Q)</label><input id="productionPrice" type="number" min="0" step="0.01" oninput="calculateProduction()"></div>
     </div>
-    <div id="productionDetails"></div>
-    <div class="result">
-      <div>Costo unitario de ingredientes y empaque</div><strong id="prodUnitCost">Q0.00</strong>
-      <p>Costo total de producción: <strong id="prodTotalCost">Q0.00</strong></p>
-      <p>Venta total: <strong id="prodRevenue">Q0.00</strong></p>
-      <p>Utilidad bruta estimada: <strong id="prodProfit">Q0.00</strong></p>
-      <p>Margen bruto: <strong id="prodMargin">0%</strong></p>
+    <div class="grid" style="margin-top:15px">
+      <div class="metric"><small>Costo total de producción</small><strong id="productionCost">Q0.00</strong></div>
+      <div class="metric"><small>Venta total estimada</small><strong id="productionSales">Q0.00</strong></div>
+      <div class="metric"><small>Utilidad bruta</small><strong id="productionProfit">Q0.00</strong></div>
+      <div class="metric"><small>Margen bruto</small><strong id="productionMargin">0%</strong></div>
     </div>
-    <p class="note">La utilidad bruta no descuenta gastos operativos. Puedes consultar el gasto operativo diario en la sección Operación.</p>
-    <button class="btn yellow no-print" onclick="window.print()">Imprimir cálculo</button>
+    <div class="notice" id="productionNote"></div>
   </div>
 </section>
+
+<div class="card">
+  <h3>Respaldo de información</h3>
+  <p class="muted">Descarga una copia de tus ingredientes, recetas y gastos. Puedes restaurarla desde otro navegador.</p>
+  <div class="actions">
+    <button class="btn" onclick="exportData()">Descargar respaldo JSON</button>
+    <label class="btn gray" style="display:inline-block;cursor:pointer">Importar respaldo JSON<input type="file" accept=".json,application/json" id="importFile" style="display:none" onchange="importData(event)"></label>
+  </div>
+</div>
 </main>
 
-<footer>20 GATILLAZOS · Sabor que pega fuerte</footer>
+<footer>20 GATILLAZOS · Control interno de costos</footer>
 
 <script>
 const KEY='20gatillazos_costos_v2';
@@ -206,339 +188,391 @@ const OZ=28.349523125;
 const FLOZ=29.5735;
 const LB=453.59237;
 
-const defaultState={
- ingredients:[
-  {id:'atun',name:'Atún crudo',price:75,purchaseQty:LB,base:'g',purchaseLabel:'Q75 / libra'},
-  {id:'camaron',name:'Camarón cocido',price:60,purchaseQty:LB,base:'g',purchaseLabel:'Q60 / libra'},
-  {id:'camaronCrudo',name:'Camarón crudo limpio',price:50,purchaseQty:LB,base:'g',purchaseLabel:'Q50 / libra'},
-  {id:'calamar',name:'Tentáculos de calamar',price:65,purchaseQty:LB,base:'g',purchaseLabel:'Q65 / libra'},
-  {id:'cangrejo',name:'Carne de cangrejo',price:35,purchaseQty:LB,base:'g',purchaseLabel:'Q35 / libra'},
-  {id:'tomate',name:'Tomate',price:7.5,purchaseQty:LB,base:'g',purchaseLabel:'Q7.50 / libra'},
-  {id:'pepino',name:'Pepino',price:7,purchaseQty:LB,base:'g',purchaseLabel:'Q7 / libra'},
-  {id:'cebolla',name:'Cebolla',price:12,purchaseQty:LB,base:'g',purchaseLabel:'Q12 / libra'},
-  {id:'cilantro',name:'Cilantro',price:35,purchaseQty:LB,base:'g',purchaseLabel:'Q35 / libra'},
-  {id:'ajo',name:'Ajo',price:25,purchaseQty:LB,base:'g',purchaseLabel:'Q25 / libra'},
-  {id:'clamato',name:'Clamato',price:38,purchaseQty:946,base:'ml',purchaseLabel:'Q38 / 946 ml'},
-  {id:'kikkoman',name:'Kikkoman',price:70,purchaseQty:591,base:'ml',purchaseLabel:'Q70 / 591 ml'},
-  {id:'maggi',name:'Jugo Maggi',price:135,purchaseQty:800,base:'ml',purchaseLabel:'Q135 / 800 ml'},
-  {id:'lea',name:'Lea & Perrins',price:65,purchaseQty:591,base:'ml',purchaseLabel:'Q65 / 591 ml'},
-  {id:'ostion',name:'Salsa de ostión',price:60,purchaseQty:500,base:'ml',purchaseLabel:'Q60 / 500 ml'},
-  {id:'limon',name:'Jugo de limón',price:35,purchaseQty:100*.75*FLOZ,base:'ml',purchaseLabel:'Q35 / 100 limones'},
-  {id:'sal',name:'Sal',price:4.5,purchaseQty:LB,base:'g',purchaseLabel:'Q4.50 / libra'},
-  {id:'pimienta',name:'Pimienta',price:70,purchaseQty:LB,base:'g',purchaseLabel:'Q70 / libra'},
-  {id:'limonPimienta',name:'Pimienta limón',price:65,purchaseQty:24*OZ,base:'g',purchaseLabel:'Q65 / 24 oz'},
-  {id:'salsaVerde',name:'Salsa verde preparada',price:18.75,purchaseQty:750,base:'ml',purchaseLabel:'Lote de 750 ml'},
-  {id:'packI',name:'Empaque individual',price:1.1,purchaseQty:1,base:'unit',purchaseLabel:'Por unidad'},
-  {id:'packS',name:'Empaque para compartir',price:2.2,purchaseQty:1,base:'unit',purchaseLabel:'Por unidad'}
- ],
- recipes:[
-  {id:'mezcla',name:'Mezcla de mariscos',portions:{
-   individual:[
-    ['atun',1.76*OZ,'oz'],['camaron',1.41*OZ,'oz'],['camaronCrudo',1.76*OZ,'oz'],['calamar',1.41*OZ,'oz'],
-    ['pepino',1.76*OZ,'oz'],['cebolla',.71*OZ,'oz'],
-    ['ostion',5,'ml'],['maggi',3,'ml'],['kikkoman',5,'ml'],['lea',3,'ml'],['clamato',20,'ml'],['limon',20,'ml'],
-    ['salsaVerde',37.85,'ml'],['sal',.5,'g'],['pimienta',.2,'g'],['limonPimienta',.5,'g'],['packI',1,'unit']
-   ],
-   compartir:[
-    ['atun',5.29*OZ,'oz'],['camaron',4.23*OZ,'oz'],['camaronCrudo',5.29*OZ,'oz'],['calamar',4.23*OZ,'oz'],
-    ['pepino',5.29*OZ,'oz'],['cebolla',2.12*OZ,'oz'],
-    ['ostion',15,'ml'],['maggi',9,'ml'],['kikkoman',15,'ml'],['lea',9,'ml'],['clamato',60,'ml'],['limon',60,'ml'],
-    ['salsaVerde',113.56,'ml'],['sal',1.5,'g'],['pimienta',.6,'g'],['limonPimienta',1.5,'g'],['packS',1,'unit']
-   ]
-  }},
-  {id:'especial',name:'Ceviche mixto especial',portions:{
-   individual:[
-    ['camaron',5*OZ,'oz'],['calamar',2*OZ,'oz'],['tomate',3*OZ,'oz'],['cebolla',1*OZ,'oz'],['cilantro',.5*OZ,'oz'],
-    ['ostion',.19*FLOZ,'ml'],['maggi',.11*FLOZ,'ml'],['kikkoman',.19*FLOZ,'ml'],['lea',.11*FLOZ,'ml'],['clamato',.75*FLOZ,'ml'],['limon',.75*FLOZ,'ml'],
-    ['sal',.5,'g'],['pimienta',.2,'g'],['limonPimienta',.5,'g'],['packI',1,'unit']
-   ],
-   compartir:[
-    ['camaron',15*OZ,'oz'],['calamar',6*OZ,'oz'],['tomate',9*OZ,'oz'],['cebolla',3*OZ,'oz'],['cilantro',1.5*OZ,'oz'],
-    ['ostion',.57*FLOZ,'ml'],['maggi',.33*FLOZ,'ml'],['kikkoman',.57*FLOZ,'ml'],['lea',.33*FLOZ,'ml'],['clamato',2.25*FLOZ,'ml'],['limon',2.25*FLOZ,'ml'],
-    ['sal',1.5,'g'],['pimienta',.6,'g'],['limonPimienta',1.5,'g'],['packS',1,'unit']
-   ]
-  }},
-  {id:'economico',name:'Ceviche mixto económico',portions:{
-   individual:[
-    ['camaron',4*OZ,'oz'],['calamar',3*OZ,'oz'],['tomate',3*OZ,'oz'],['cebolla',1*OZ,'oz'],['cilantro',.5*OZ,'oz'],
-    ['ostion',.19*FLOZ,'ml'],['maggi',.11*FLOZ,'ml'],['kikkoman',.19*FLOZ,'ml'],['lea',.11*FLOZ,'ml'],['clamato',.75*FLOZ,'ml'],['limon',.75*FLOZ,'ml'],
-    ['sal',.5,'g'],['pimienta',.2,'g'],['limonPimienta',.5,'g'],['packI',1,'unit']
-   ],
-   compartir:[
-    ['camaron',12*OZ,'oz'],['calamar',9*OZ,'oz'],['tomate',9*OZ,'oz'],['cebolla',3*OZ,'oz'],['cilantro',1.5*OZ,'oz'],
-    ['ostion',.57*FLOZ,'ml'],['maggi',.33*FLOZ,'ml'],['kikkoman',.57*FLOZ,'ml'],['lea',.33*FLOZ,'ml'],['clamato',2.25*FLOZ,'ml'],['limon',2.25*FLOZ,'ml'],
-    ['sal',1.5,'g'],['pimienta',.6,'g'],['limonPimienta',1.5,'g'],['packS',1,'unit']
-   ]
-  }},
-  {id:'camaronCev',name:'Ceviche de camarón',portions:{
-   individual:[
-    ['camaron',7*OZ,'oz'],['tomate',3*OZ,'oz'],['cebolla',1*OZ,'oz'],['cilantro',.5*OZ,'oz'],
-    ['ostion',.19*FLOZ,'ml'],['maggi',.11*FLOZ,'ml'],['kikkoman',.19*FLOZ,'ml'],['lea',.11*FLOZ,'ml'],['clamato',.75*FLOZ,'ml'],['limon',.75*FLOZ,'ml'],
-    ['sal',.5,'g'],['pimienta',.2,'g'],['limonPimienta',.5,'g'],['packI',1,'unit']
-   ],
-   compartir:[
-    ['camaron',21*OZ,'oz'],['tomate',9*OZ,'oz'],['cebolla',3*OZ,'oz'],['cilantro',1.5*OZ,'oz'],
-    ['ostion',.57*FLOZ,'ml'],['maggi',.33*FLOZ,'ml'],['kikkoman',.57*FLOZ,'ml'],['lea',.33*FLOZ,'ml'],['clamato',2.25*FLOZ,'ml'],['limon',2.25*FLOZ,'ml'],
-    ['sal',1.5,'g'],['pimienta',.6,'g'],['limonPimienta',1.5,'g'],['packS',1,'unit']
-   ]
-  }}
- ],
- operation:{rent:1000,gas:300,electricity:600,labor:300,days:8}
-};
+const defaultIngredients=[
+{id:'atun',name:'Atún crudo',price:75,purchaseQty:LB,base:'g',purchaseLabel:'Q75 / libra'},
+{id:'camaron',name:'Camarón cocido',price:60,purchaseQty:LB,base:'g',purchaseLabel:'Q60 / libra'},
+{id:'camaronCrudo',name:'Camarón crudo limpio',price:50,purchaseQty:LB,base:'g',purchaseLabel:'Q50 / libra'},
+{id:'calamar',name:'Tentáculos de calamar',price:65,purchaseQty:LB,base:'g',purchaseLabel:'Q65 / libra'},
+{id:'cangrejo',name:'Carne de cangrejo',price:35,purchaseQty:LB,base:'g',purchaseLabel:'Q35 / libra'},
+{id:'tomate',name:'Tomate',price:7.5,purchaseQty:LB,base:'g',purchaseLabel:'Q7.50 / libra'},
+{id:'pepino',name:'Pepino',price:7,purchaseQty:LB,base:'g',purchaseLabel:'Q7 / libra'},
+{id:'cebolla',name:'Cebolla',price:12,purchaseQty:LB,base:'g',purchaseLabel:'Q12 / libra'},
+{id:'cilantro',name:'Cilantro',price:35,purchaseQty:LB,base:'g',purchaseLabel:'Q35 / libra'},
+{id:'ajo',name:'Ajo',price:25,purchaseQty:LB,base:'g',purchaseLabel:'Q25 / libra'},
+{id:'clamato',name:'Clamato',price:38,purchaseQty:946,base:'ml',purchaseLabel:'Q38 / 946 ml'},
+{id:'kikkoman',name:'Kikkoman',price:70,purchaseQty:591,base:'ml',purchaseLabel:'Q70 / 591 ml'},
+{id:'maggi',name:'Jugo Maggi',price:135,purchaseQty:800,base:'ml',purchaseLabel:'Q135 / 800 ml'},
+{id:'lea',name:'Lea & Perrins',price:65,purchaseQty:591,base:'ml',purchaseLabel:'Q65 / 591 ml'},
+{id:'ostion',name:'Salsa de ostión',price:60,purchaseQty:500,base:'ml',purchaseLabel:'Q60 / 500 ml'},
+{id:'limon',name:'Jugo de limón',price:35,purchaseQty:100*.75*FLOZ,base:'ml',purchaseLabel:'Q35 / 100 limones'},
+{id:'sal',name:'Sal',price:4.5,purchaseQty:LB,base:'g',purchaseLabel:'Q4.50 / libra'},
+{id:'pimienta',name:'Pimienta',price:70,purchaseQty:LB,base:'g',purchaseLabel:'Q70 / libra'},
+{id:'limonPimienta',name:'Pimienta limón',price:65,purchaseQty:24*OZ,base:'g',purchaseLabel:'Q65 / 24 oz'},
+{id:'salsaVerde',name:'Salsa verde preparada',price:18.75,purchaseQty:750,base:'ml',purchaseLabel:'Lote de 750 ml'},
+{id:'packI',name:'Empaque individual',price:1.1,purchaseQty:1,base:'unit',purchaseLabel:'Por unidad'},
+{id:'packS',name:'Empaque para compartir',price:2.2,purchaseQty:1,base:'unit',purchaseLabel:'Por unidad'}
+];
 
-let state=loadState();
- // Corrección única de cantidades en onzas.
-// Convierte los valores antiguos a onzas reales.
-// Conserva las recetas y cantidades guardadas.
-const MIGRATION_KEY = '20gatillazos_costos_v2_oz_fix';
+// Las cantidades de peso de estas recetas están expresadas en ONZAS reales.
+// Las salsas están expresadas en ml y los condimentos en gramos.
+function line(ingredientId,qty,unit){return {ingredientId,qty,unit};}
+function scaled(lines,factor){return lines.map(x=>line(x.ingredientId,x.qty*factor,x.unit));}
 
-if (!localStorage.getItem(MIGRATION_KEY)) {
-  state.recipes.forEach(recipe => {
-    Object.values(recipe.portions).forEach(lines => {
-      lines.forEach(line => {
-        if (line.unit === 'oz') {
-          line.qty = Number(line.qty) / OZ;
-        }
-      });
-    });
-  });
+const mixI=[
+line('atun',1.76,'oz'),line('camaron',1.41,'oz'),line('camaronCrudo',1.76,'oz'),
+line('calamar',1.41,'oz'),line('pepino',1.76,'oz'),line('cebolla',.71,'oz'),
+line('ostion',5,'ml'),line('maggi',3,'ml'),line('kikkoman',5,'ml'),line('lea',3,'ml'),
+line('clamato',20,'ml'),line('limon',20,'ml'),line('salsaVerde',37.85,'ml'),
+line('sal',.5,'g'),line('pimienta',.2,'g'),line('limonPimienta',.5,'g'),line('packI',1,'unit')
+];
 
-  localStorage.setItem(KEY, JSON.stringify(state));
-  localStorage.setItem(MIGRATION_KEY, '1');
+const cevicheSauces=[
+line('ostion',.19*FLOZ,'ml'),line('maggi',.11*FLOZ,'ml'),
+line('kikkoman',.19*FLOZ,'ml'),line('lea',.11*FLOZ,'ml'),
+line('clamato',.75*FLOZ,'ml'),line('limon',.75*FLOZ,'ml'),
+line('sal',.5,'g'),line('pimienta',.2,'g'),line('limonPimienta',.5,'g')
+];
+
+function cevicheLines(shrimp,squid){
+return [
+line('camaron',shrimp,'oz'),line('calamar',squid,'oz'),
+line('tomate',3,'oz'),line('cebolla',1,'oz'),line('cilantro',.5,'oz'),
+...cevicheSauces.map(x=>({...x})),line('packI',1,'unit')
+];
 }
- 
-let activeRecipe='mezcla';
+function shrimpLines(qty){
+return [
+line('camaron',qty,'oz'),line('tomate',3,'oz'),line('cebolla',1,'oz'),
+line('cilantro',.5,'oz'),...cevicheSauces.map(x=>({...x})),line('packI',1,'unit')
+];
+}
+function shareFromIndividual(lines){
+return lines.map(x=>{
+let q=x.qty;
+if(x.unit==='unit' && x.ingredientId==='packI')return line('packS',1,'unit');
+return line(x.ingredientId,q*3,x.unit);
+});
+}
+
+const defaultRecipes=[
+{id:'mezcla',name:'Mezcla de mariscos',portions:{
+individual:mixI,
+share:[
+line('atun',5.29,'oz'),line('camaron',4.23,'oz'),line('camaronCrudo',5.29,'oz'),
+line('calamar',4.23,'oz'),line('pepino',5.29,'oz'),line('cebolla',2.12,'oz'),
+line('ostion',15,'ml'),line('maggi',9,'ml'),line('kikkoman',15,'ml'),line('lea',9,'ml'),
+line('clamato',60,'ml'),line('limon',60,'ml'),line('salsaVerde',113.56,'ml'),
+line('sal',1.5,'g'),line('pimienta',.6,'g'),line('limonPimienta',1.5,'g'),line('packS',1,'unit')
+]}},
+{id:'especial',name:'Ceviche mixto especial',portions:{
+individual:cevicheLines(5,2),
+share:[
+line('camaron',15,'oz'),line('calamar',6,'oz'),line('tomate',9,'oz'),
+line('cebolla',3,'oz'),line('cilantro',1.5,'oz'),
+...cevicheSauces.map(x=>line(x.ingredientId,x.qty*3,x.unit)),
+line('packS',1,'unit')
+]}},
+{id:'economico',name:'Ceviche mixto económico',portions:{
+individual:cevicheLines(4,3),
+share:[
+line('camaron',12,'oz'),line('calamar',9,'oz'),line('tomate',9,'oz'),
+line('cebolla',3,'oz'),line('cilantro',1.5,'oz'),
+...cevicheSauces.map(x=>line(x.ingredientId,x.qty*3,x.unit)),
+line('packS',1,'unit')
+]}},
+{id:'camaron',name:'Ceviche de camarón',portions:{
+individual:shrimpLines(7),
+share:[
+line('camaron',21,'oz'),line('tomate',9,'oz'),line('cebolla',3,'oz'),
+line('cilantro',1.5,'oz'),
+...cevicheSauces.map(x=>line(x.ingredientId,x.qty*3,x.unit)),
+line('packS',1,'unit')
+]}}
+];
+
+const defaultExpenses={openDays:8,rent:1000,gas:300,electricity:600,labor:300};
+const defaultState={ingredients:defaultIngredients,recipes:defaultRecipes,expenses:defaultExpenses,sales:{}};
+
+function clone(obj){return JSON.parse(JSON.stringify(obj));}
+function normalizeLine(x){
+ if(Array.isArray(x))return {ingredientId:x[0],qty:Number(x[1])||0,unit:x[2]||'g'};
+ return {ingredientId:x.ingredientId||x.id||'',qty:Number(x.qty)||0,unit:x.unit||'g'};
+}
 
 function loadState(){
- try{
-  const saved=localStorage.getItem(KEY);
-  if(saved){
-   const parsed=JSON.parse(saved);
-   if(parsed && Array.isArray(parsed.ingredients) && Array.isArray(parsed.recipes)) return parsed;
-  }
- }catch(e){}
- return structuredClone(defaultState);
-}
-function saveState(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(state));
-  const el=document.getElementById('saveStatus');
-  if(el) el.textContent='✓ Cambios guardados automáticamente en este navegador.';
- }catch(e){
-  const el=document.getElementById('saveStatus');
-  if(el) el.textContent='No fue posible guardar. Revisa el almacenamiento del navegador.';
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ if(!saved || typeof saved!=='object')return clone(defaultState);
+
+ const state={
+  ingredients:Array.isArray(saved.ingredients)&&saved.ingredients.length?saved.ingredients:clone(defaultIngredients),
+  recipes:Array.isArray(saved.recipes)?saved.recipes:[],
+  expenses:{...defaultExpenses,...(saved.expenses||{})},
+  sales:saved.sales||{}
+ };
+
+ // Compatibilidad con la versión anterior: convierte una sola vez
+ // las cantidades que se guardaron como gramos pero estaban etiquetadas como oz.
+ const migrationKey='20gatillazos_costos_v2_oz_fix';
+ if(!localStorage.getItem(migrationKey)){
+   state.recipes.forEach(recipe=>{
+     if(recipe.portions){
+       Object.values(recipe.portions).forEach(lines=>{
+         if(Array.isArray(lines)){
+           lines.forEach(item=>{
+             const l=normalizeLine(item);
+             if(l.unit==='oz')l.qty=l.qty/OZ;
+             if(Array.isArray(item)){item[1]=l.qty;}
+             else{item.qty=l.qty;}
+           });
+         }
+       });
+     }
+   });
+   localStorage.setItem(migrationKey,'1');
  }
+
+ // Normaliza las líneas y completa fichas que estén vacías o incompletas.
+ const oldRecipes=state.recipes;
+ state.recipes=defaultRecipes.map(def=>{
+   const old=oldRecipes.find(r=>r.id===def.id);
+   if(!old || !old.portions)return clone(def);
+   const individual=Array.isArray(old.portions.individual)?old.portions.individual.map(normalizeLine):[];
+   const share=Array.isArray(old.portions.share)?old.portions.share.map(normalizeLine):[];
+   return {
+     ...def,
+     ...old,
+     name:old.name||def.name,
+     portions:{
+       individual:individual.length?individual:clone(def.portions.individual),
+       share:share.length?share:clone(def.portions.share)
+     }
+   };
+ });
+ // Mantiene recetas personalizadas adicionales que ya existieran.
+ oldRecipes.filter(r=>!defaultRecipes.some(d=>d.id===r.id)).forEach(r=>state.recipes.push(r));
+ return state;
 }
-function money(n){return new Intl.NumberFormat('es-GT',{style:'currency',currency:'GTQ'}).format(Number(n)||0)}
-function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function ingredient(id){return state.ingredients.find(x=>x.id===id)}
+
+let state=loadState();
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+save();
+
+let activeRecipe=state.recipes[0]?.id||'mezcla';
+let activePortion='individual';
+
+function money(n){return 'Q'+(Number(n)||0).toFixed(2);}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function ingredient(id){return state.ingredients.find(x=>x.id===id);}
 function costPerBase(id){
  const x=ingredient(id);
- return x && x.purchaseQty>0 ? x.price/x.purchaseQty : 0;
+ if(!x||!Number(x.purchaseQty))return 0;
+ return Number(x.price)/Number(x.purchaseQty);
 }
 function toBase(qty,unit){
+ qty=Number(qty)||0;
  if(unit==='oz')return qty*OZ;
  if(unit==='lb')return qty*LB;
  if(unit==='kg')return qty*1000;
  if(unit==='l')return qty*1000;
  return qty;
 }
-function displayUnit(base){
- return base==='g'?'g':base==='ml'?'ml':'unidad';
+function lineCost(l){
+ const ing=ingredient(l.ingredientId);
+ if(!ing)return 0;
+ return toBase(l.qty,l.unit)*costPerBase(l.ingredientId);
 }
-function formatQty(q,unit){
- return Number(q).toLocaleString('es-GT',{maximumFractionDigits:3})+' '+unit;
+function recipeLines(){
+ const r=state.recipes.find(x=>x.id===activeRecipe);
+ return r?.portions?.[activePortion]||[];
 }
-function lineCost(line){return costPerBase(line.id)*toBase(Number(line.qty)||0,line.unit)}
-function portionLines(recipe,portion){return recipe.portions[portion]||[]}
-function recipeCost(recipe,portion){return portionLines(recipe,portion).reduce((total,line)=>total+lineCost(line),0)}
-function recipeName(id){return state.recipes.find(r=>r.id===id)?.name||id}
+function recipeCost(recipeId,portion){
+ const r=state.recipes.find(x=>x.id===recipeId);
+ return r?.portions?.[portion]?.reduce((s,l)=>s+lineCost(l),0)||0;
+}
+function currentSalePrice(){
+ return Number(state.sales[activeRecipe+'_'+activePortion])||0;
+}
 
-function renderCatalog(){
- const rows=state.ingredients.map(x=>`
- <tr>
-  <td>${esc(x.name)}</td>
-  <td>${esc(x.purchaseLabel||('Compra por '+displayUnit(x.base)))}</td>
-  <td><input type="number" min="0" step=".01" value="${x.price}" data-ing-price="${x.id}"></td>
-  <td class="money">${money(costPerBase(x.id))} / ${displayUnit(x.base)}</td>
- </tr>`).join('');
- document.getElementById('catalogTable').innerHTML=
- `<table><thead><tr><th>Ingrediente</th><th>Presentación de compra</th><th>Precio de compra (Q)</th><th>Costo unitario base</th></tr></thead><tbody>${rows}</tbody></table>`;
- document.querySelectorAll('[data-ing-price]').forEach(input=>{
-  input.addEventListener('change',()=>{
-   const item=ingredient(input.dataset.ingPrice);
-   item.price=Math.max(0,Number(input.value)||0);
-   item.purchaseLabel=item.purchaseLabel||'Precio actualizado';
-   saveState();refresh();
-  });
+document.querySelectorAll('#tabs button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+  renderAll();
  });
+});
+
+function renderAll(){
+ renderMetrics();
+ renderIngredients();
+ renderRecipeSelectors();
+ renderRecipe();
+ renderExpenses();
+ calculateProduction();
+}
+function renderMetrics(){
+ const total=state.ingredients.length;
+ const recipes=state.recipes.length;
+ const monthly=expenseMonthly();
+ document.getElementById('metrics').innerHTML=`
+ <div class="metric"><small>Ingredientes registrados</small><strong>${total}</strong></div>
+ <div class="metric"><small>Fichas técnicas</small><strong>${recipes}</strong></div>
+ <div class="metric"><small>Gasto mensual estimado</small><strong>${money(monthly)}</strong></div>
+ <div class="metric"><small>Gasto por día abierto</small><strong>${money(expenseDaily())}</strong></div>`;
+}
+function renderIngredients(){
+ document.getElementById('ingredientRows').innerHTML=state.ingredients.map((x,i)=>`
+ <tr>
+ <td><input value="${escapeHtml(x.name)}" onchange="editIngredient(${i},'name',this.value)"></td>
+ <td><input type="number" min="0" step="0.01" value="${Number(x.price)||0}" onchange="editIngredient(${i},'price',this.value)"></td>
+ <td><input type="number" min="0.001" step="any" value="${Number(x.purchaseQty)||0}" onchange="editIngredient(${i},'purchaseQty',this.value)"></td>
+ <td>${escapeHtml(x.base)}</td>
+ <td>${money(costPerBase(x.id))} / ${x.base}</td>
+ <td><button class="btn red small" onclick="deleteIngredient('${x.id}')">Eliminar</button></td>
+ </tr>`).join('');
+}
+function editIngredient(i,key,value){
+ if(key==='price'||key==='purchaseQty')value=Number(value)||0;
+ state.ingredients[i][key]=value;save();renderAll();
 }
 function addIngredient(){
  const name=document.getElementById('newIngName').value.trim();
  const price=Number(document.getElementById('newIngPrice').value);
  const qty=Number(document.getElementById('newIngQty').value);
- const unit=document.getElementById('newIngUnit').value;
- if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(qty)||qty<=0){alert('Ingresa nombre, precio y cantidad de compra válidos.');return}
- const base=['ml','l'].includes(unit)?'ml':unit==='unit'?'unit':'g';
- const multiplier={g:1,kg:1000,oz:OZ,lb:LB,ml:1,l:1000,unit:1}[unit];
- const id='ing_'+Date.now();
- state.ingredients.push({id,name,price,purchaseQty:qty*multiplier,base,purchaseLabel:`${qty} ${unit} · compra`});
- document.getElementById('newIngName').value='';
- document.getElementById('newIngPrice').value='';
- document.getElementById('newIngQty').value='1';
- saveState();refresh();
+ const base=document.getElementById('newIngBase').value;
+ const label=document.getElementById('newIngLabel').value.trim();
+ if(!name||price<0||!qty||qty<=0){alert('Completa nombre, precio y contenido de compra.');return;}
+ state.ingredients.push({id:'ing_'+Date.now(),name,price,purchaseQty:qty,base,purchaseLabel:label});
+ save();
+ ['newIngName','newIngPrice','newIngQty','newIngLabel'].forEach(id=>document.getElementById(id).value='');
+ renderAll();
 }
-function renderRecipeTabs(){
- document.getElementById('recipeTabs').innerHTML=state.recipes.map(r=>
-  `<button class="${r.id===activeRecipe?'active':''}" data-recipe="${r.id}">${esc(r.name)}</button>`).join('');
- document.querySelectorAll('[data-recipe]').forEach(btn=>btn.addEventListener('click',()=>{
-  activeRecipe=btn.dataset.recipe;renderRecipeTabs();renderRecipeEditor();
- }));
+function deleteIngredient(id){
+ if(!confirm('¿Eliminar este ingrediente del catálogo? Las recetas que lo utilizan dejarán de calcular su costo.'))return;
+ state.ingredients=state.ingredients.filter(x=>x.id!==id);save();renderAll();
 }
-function unitOptions(selected){
- return ['g','oz','lb','ml','l','unit'].map(u=>`<option value="${u}" ${u===selected?'selected':''}>${u==='unit'?'unidad':u}</option>`).join('');
+function renderRecipeSelectors(){
+ const options=state.recipes.map(r=>`<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join('');
+ const rs=document.getElementById('recipeSelect');
+ const ps=document.getElementById('productionRecipe');
+ if(rs){rs.innerHTML=options;rs.value=activeRecipe;}
+ if(ps){ps.innerHTML=options;if(!ps.value)ps.value=activeRecipe;}
 }
-function renderRecipeEditor(){
- const recipe=state.recipes.find(r=>r.id===activeRecipe);
- if(!recipe)return;
- const makePortion=(portion,title)=>{
-  const lines=portionLines(recipe,portion);
-  const rows=lines.map((line,i)=>{
-   const item=ingredient(line.id);
-   return `<tr>
-    <td><select data-line-ing="${portion}:${i}">${state.ingredients.map(x=>`<option value="${x.id}" ${x.id===line.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></td>
-    <td><input type="number" min="0" step=".001" value="${line.qty}" data-line-qty="${portion}:${i}"></td>
-    <td><select data-line-unit="${portion}:${i}">${unitOptions(line.unit)}</select></td>
-    <td class="money" id="lineCost-${portion}-${i}">${money(lineCost(line))}</td>
-    <td><button class="btn danger small" data-remove="${portion}:${i}">Quitar</button></td>
-   </tr>`;
-  }).join('');
-  return `<div class="card">
-   <h3>${title}</h3>
-   <div class="table-wrap"><table class="recipe-table">
-   <thead><tr><th>Ingrediente</th><th>Cantidad</th><th>Unidad</th><th>Costo estimado</th><th></th></tr></thead>
-   <tbody>${rows||'<tr><td colspan="5">No hay ingredientes. Agrega uno para comenzar.</td></tr>'}</tbody>
-   </table></div>
-   <div class="actions no-print"><button class="btn light" data-add-line="${portion}">+ Agregar ingrediente</button></div>
-   <div class="result"><div>Costo total de ${title.toLowerCase()}</div><strong>${money(recipeCost(recipe,portion))}</strong></div>
-  </div>`;
- };
- document.getElementById('recipeContent').innerHTML=
- `<h3>${esc(recipe.name)}</h3><p class="note">Edita cantidades y unidades. Los costos se actualizan usando el catálogo maestro.</p>
- ${makePortion('individual','Presentación individual')}
- ${makePortion('compartir','Presentación para compartir')}`;
- document.querySelectorAll('[data-line-ing]').forEach(el=>el.addEventListener('change',()=>{
-  const [p,i]=el.dataset.lineIng.split(':');const line=recipe.portions[p][Number(i)];
-  line.id=el.value;
-  const x=ingredient(line.id);line.unit=x.base==='g'?'g':x.base==='ml'?'ml':'unit';
-  saveState();renderRecipeEditor();refreshSummaryOnly();
- }));
- document.querySelectorAll('[data-line-qty]').forEach(el=>el.addEventListener('change',()=>{
-  const [p,i]=el.dataset.lineQty.split(':');recipe.portions[p][Number(i)].qty=Math.max(0,Number(el.value)||0);
-  saveState();renderRecipeEditor();refreshSummaryOnly();
- }));
- document.querySelectorAll('[data-line-unit]').forEach(el=>el.addEventListener('change',()=>{
-  const [p,i]=el.dataset.lineUnit.split(':');recipe.portions[p][Number(i)].unit=el.value;
-  saveState();renderRecipeEditor();refreshSummaryOnly();
- }));
- document.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{
-  const [p,i]=el.dataset.remove.split(':');recipe.portions[p].splice(Number(i),1);
-  saveState();renderRecipeEditor();refreshSummaryOnly();
- }));
- document.querySelectorAll('[data-add-line]').forEach(el=>el.addEventListener('click',()=>{
-  const p=el.dataset.addLine;
-  const x=state.ingredients[0];
-  recipe.portions[p].push({id:x.id,qty:0,unit:x.base==='g'?'g':x.base==='ml'?'ml':'unit'});
-  saveState();renderRecipeEditor();refreshSummaryOnly();
- }));
+function renderRecipe(){
+ const selector=document.getElementById('recipeSelect');
+ const portion=document.getElementById('portionSelect');
+ if(selector)activeRecipe=selector.value||activeRecipe;
+ if(portion)activePortion=portion.value||activePortion;
+ const r=state.recipes.find(x=>x.id===activeRecipe);
+ if(!r)return;
+ document.getElementById('recipeInfo').innerHTML=`<p class="muted">Edita las cantidades, cambia los ingredientes o agrega nuevas líneas. Los valores iniciales ya están cargados.</p><strong>${escapeHtml(r.name)} · ${activePortion==='individual'?'Porción individual':'Porción para compartir'}</strong>`;
+ const lines=recipeLines();
+ document.getElementById('recipeRows').innerHTML=lines.map((l,i)=>`
+ <tr>
+ <td><select onchange="editRecipeLine(${i},'ingredientId',this.value)">
+ ${state.ingredients.map(x=>`<option value="${escapeHtml(x.id)}" ${x.id===l.ingredientId?'selected':''}>${escapeHtml(x.name)}</option>`).join('')}
+ </select></td>
+ <td><input type="number" min="0" step="any" value="${Number(l.qty)||0}" onchange="editRecipeLine(${i},'qty',this.value)"></td>
+ <td><select onchange="editRecipeLine(${i},'unit',this.value)">
+ ${['oz','g','lb','ml','l','kg','unit'].map(u=>`<option value="${u}" ${u===l.unit?'selected':''}>${u}</option>`).join('')}
+ </select></td>
+ <td>${money(lineCost(l))}</td>
+ <td><button class="btn red small" onclick="deleteRecipeLine(${i})">Quitar</button></td>
+ </tr>`).join('');
+ const cost=lines.reduce((s,l)=>s+lineCost(l),0);
+ document.getElementById('recipeTotal').textContent=money(cost);
+ document.getElementById('recipeCostMetric').textContent=money(cost);
+ document.getElementById('salePrice').value=currentSalePrice()||'';
+ updateRecipeProfit(cost);
 }
-function operating(){
- const o=state.operation;
- const gas=o.gas*o.days/30,electricity=o.electricity*o.days/30,labor=o.labor*o.days;
- const total=o.rent+gas+electricity+labor;
- document.getElementById('opRent').textContent=money(o.rent);
- document.getElementById('opGas').textContent=money(gas);
- document.getElementById('opElectricity').textContent=money(electricity);
- document.getElementById('opLabor').textContent=money(labor);
- document.getElementById('opTotal').textContent=money(total);
- document.getElementById('opPerDay').textContent=money(total/Math.max(1,o.days));
- document.getElementById('dashMensual').textContent=money(total);
- document.getElementById('dashDiario').textContent=money(total/Math.max(1,o.days));
- document.getElementById('dashDias').textContent=o.days;
+function editRecipeLine(i,key,value){
+ const l=recipeLines()[i];
+ if(!l)return;
+ l[key]=key==='qty'?Number(value)||0:value;
+ save();renderRecipe();renderMetrics();
 }
-function renderOperationInputs(){
- const map={rent:'rent',gas:'gas',electricity:'electricity',labor:'labor',days:'days'};
- Object.entries(map).forEach(([key,id])=>document.getElementById(id).value=state.operation[key]);
- Object.entries(map).forEach(([key,id])=>document.getElementById(id).addEventListener('change',()=>{
-  state.operation[key]=Math.max(key==='days'?1:0,Number(document.getElementById(id).value)||0);
-  saveState();operating();
- }));
+function addRecipeLine(){
+ const first=state.ingredients[0];
+ if(!first){alert('Primero registra un ingrediente.');return;}
+ recipeLines().push(line(first.id,1,first.base==='unit'?'unit':first.base));
+ save();renderRecipe();
 }
-function renderPackaging(){
- document.getElementById('packIndividual').value=ingredient('packI')?.price??1.1;
- document.getElementById('packShare').value=ingredient('packS')?.price??2.2;
- ['packIndividual','packShare'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
-  const x=ingredient(id==='packIndividual'?'packI':'packS');
-  x.price=Math.max(0,Number(document.getElementById(id).value)||0);
-  saveState();refresh();
- }));
+function deleteRecipeLine(i){
+ recipeLines().splice(i,1);save();renderRecipe();renderMetrics();
 }
-function renderProductionOptions(){
- const select=document.getElementById('prodRecipe');
- select.innerHTML=state.recipes.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
+function saveSalePrice(){
+ const value=Number(document.getElementById('salePrice').value)||0;
+ state.sales[activeRecipe+'_'+activePortion]=value;save();
+ updateRecipeProfit(recipeCost(activeRecipe,activePortion));
 }
+function updateRecipeProfit(cost){
+ const price=currentSalePrice();
+ const profit=price-cost;
+ document.getElementById('recipeProfitMetric').textContent=money(profit);
+ document.getElementById('recipeMarginMetric').textContent=(price>0?(profit/price*100):0).toFixed(1)+'%';
+}
+
+function expenseMonthly(){
+ const e=state.expenses;
+ const days=Math.max(1,Number(e.openDays)||1);
+ return (Number(e.rent)||0)+((Number(e.gas)||0)/30*days)+((Number(e.electricity)||0)/30*days)+((Number(e.labor)||0)*days);
+}
+function expenseDaily(){return expenseMonthly()/Math.max(1,Number(state.expenses.openDays)||1);}
+function renderExpenses(){
+ const e=state.expenses;
+ ['openDays','rent','gas','electricity','labor'].forEach(k=>document.getElementById(k).value=e[k]);
+ updateExpenseMetrics();
+}
+function saveExpenses(){
+ const e=state.expenses;
+ ['openDays','rent','gas','electricity','labor'].forEach(k=>e[k]=Number(document.getElementById(k).value)||0);
+ save();updateExpenseMetrics();renderMetrics();
+}
+function updateExpenseMetrics(){
+ document.getElementById('monthlyExpense').textContent=money(expenseMonthly());
+ document.getElementById('dailyExpense').textContent=money(expenseDaily());
+}
+
 function calculateProduction(){
- const recipe=state.recipes.find(r=>r.id===document.getElementById('prodRecipe').value);
- if(!recipe)return;
- const portion=document.getElementById('prodPortion').value;
- const qty=Math.max(1,Number(document.getElementById('prodQty').value)||1);
- const price=Math.max(0,Number(document.getElementById('prodPrice').value)||0);
- const lines=portionLines(recipe,portion);
- const cost=recipeCost(recipe,portion);
- const total=cost*qty,revenue=price*qty,profit=revenue-total;
- document.getElementById('productionDetails').innerHTML=
- `<div class="table-wrap"><table><thead><tr><th>Ingrediente</th><th>Cantidad por platillo</th><th>Costo unitario</th><th>Costo para ${qty}</th></tr></thead><tbody>${
- lines.map(line=>`<tr><td>${esc(ingredient(line.id)?.name||'Ingrediente')}</td><td>${formatQty(line.qty,line.unit)}</td><td>${money(lineCost(line))}</td><td>${money(lineCost(line)*qty)}</td></tr>`).join('')
- }</tbody></table></div>`;
- document.getElementById('prodUnitCost').textContent=money(cost);
- document.getElementById('prodTotalCost').textContent=money(total);
- document.getElementById('prodRevenue').textContent=money(revenue);
- document.getElementById('prodProfit').textContent=money(profit);
- document.getElementById('prodMargin').textContent=revenue>0?(profit/revenue*100).toFixed(1)+'%':'—';
+ const rid=document.getElementById('productionRecipe').value||state.recipes[0]?.id;
+ const portion=document.getElementById('productionPortion').value;
+ const qty=Math.max(0,Number(document.getElementById('productionQty').value)||0);
+ const price=Number(document.getElementById('productionPrice').value)||0;
+ const cost=recipeCost(rid,portion)*qty;
+ const sales=price*qty;
+ const profit=sales-cost;
+ document.getElementById('productionCost').textContent=money(cost);
+ document.getElementById('productionSales').textContent=money(sales);
+ document.getElementById('productionProfit').textContent=money(profit);
+ document.getElementById('productionMargin').textContent=(sales>0?profit/sales*100:0).toFixed(1)+'%';
+ document.getElementById('productionNote').textContent='Costo de ingredientes estimado. No incluye gastos operativos distribuidos por unidad.';
 }
-function renderSummary(){
- let html='<table><thead><tr><th>Platillo</th><th>Individual</th><th>Compartir</th></tr></thead><tbody>';
- state.recipes.forEach(r=>html+=`<tr><td>${esc(r.name)}</td><td class="money">${money(recipeCost(r,'individual'))}</td><td class="money">${money(recipeCost(r,'compartir'))}</td></tr>`);
- document.getElementById('resumenRecetas').innerHTML=html+'</tbody></table>';
-}
-function refreshSummaryOnly(){renderSummary();calculateProduction();operating()}
-function refresh(){
- renderCatalog();renderRecipeTabs();renderRecipeEditor();renderSummary();operating();calculateProduction();
-}
+
 function exportData(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');
- a.href=url;a.download='20gatillazos-respaldo-costos.json';a.click();URL.revokeObjectURL(url);
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='20gatillazos-respaldo.json';a.click();
+ URL.revokeObjectURL(url);
 }
-document.getElementById('importFile').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const imported=JSON.parse(await file.text());
-  if(!Array.isArray(imported.ingredients)||!Array.isArray(imported.recipes)||!imported.operation)throw new Error();
-  state=imported;activeRecipe=state.recipes[0]?.id||'mezcla';saveState();location.reload();
- }catch(err){alert('El archivo no tiene un respaldo válido de 20 Gatillazos.')}
- e.target.value='';
-});
-document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
- btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');
-}));
-['prodRecipe','prodPortion','prodQty','prodPrice'].forEach(id=>document.getElementById(id).addEventListener('input',calculateProduction));
-renderOperationInputs();
-renderPackaging();
-renderProductionOptions();
-refresh();
+function importData(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.ingredients)||!Array.isArray(data.recipes))throw new Error('Formato inválido');
+   if(!confirm('Esto reemplazará los datos actuales del navegador. ¿Deseas continuar?'))return;
+   localStorage.setItem(KEY,JSON.stringify(data));
+   localStorage.removeItem('20gatillazos_costos_v2_oz_fix');
+   location.reload();
+  }catch(e){alert('No se pudo importar el archivo. Verifica que sea un respaldo válido.');}
+ };
+ reader.readAsText(file);
+}
+
+renderAll();
 </script>
 </body>
 </html>
