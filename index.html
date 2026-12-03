@@ -287,6 +287,26 @@ const defaultState={
 };
 
 let state=loadState();
+ // Corrección única de cantidades en onzas.
+// Convierte los valores antiguos a onzas reales.
+// Conserva las recetas y cantidades guardadas.
+const MIGRATION_KEY = '20gatillazos_costos_v2_oz_fix';
+
+if (!localStorage.getItem(MIGRATION_KEY)) {
+  state.recipes.forEach(recipe => {
+    Object.values(recipe.portions).forEach(lines => {
+      lines.forEach(line => {
+        if (line.unit === 'oz') {
+          line.qty = Number(line.qty) / OZ;
+        }
+      });
+    });
+  });
+
+  localStorage.setItem(KEY, JSON.stringify(state));
+  localStorage.setItem(MIGRATION_KEY, '1');
+}
+ 
 let activeRecipe='mezcla';
 
 function loadState(){
